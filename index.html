@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lumio Talklap</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ff8a4c'/%3E%3Crect x='7' y='8' width='18' height='4' fill='%231a0f05'/%3E%3Crect x='7' y='15' width='12' height='4' fill='%231a0f05'/%3E%3Crect x='7' y='22' width='15' height='3' fill='%231a0f05'/%3E%3C/svg%3E">
+<style>
+:root{color-scheme:dark;accent-color:var(--acc);--bg:#1c1b19;--card:#262421;--line:#403c36;--tx:#f1ede6;--mut:#a69f94;--acc:#ff8a4c;--ok:#7fd68a;--bad:#ff8f8b;--warn:#ffd27a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.45 system-ui,Segoe UI,Roboto,sans-serif}
+header{padding:20px 28px;border-bottom:1px solid var(--line)}h1{margin:0;font-size:22px}h1 span{color:var(--acc)}header p{margin:4px 0 0;color:var(--mut)}
+main{display:grid;grid-template-columns:minmax(320px,480px) 1fr;gap:20px;padding:18px 28px 36px}@media(max-width:900px){main{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
+label{display:block;color:var(--mut);font-size:13px;margin:8px 0 4px}
+textarea,input{width:100%;background:#141311;color:var(--tx);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font:inherit}
+textarea{min-height:280px;font:13px/1.5 ui-monospace,Consolas,monospace;resize:vertical}
+.row{display:flex;gap:10px}.row>*{flex:1}
+.btn{background:var(--acc);color:#1a0f05;border:0;border-radius:9px;padding:8px 14px;font:inherit;font-weight:600;cursor:pointer}.btn.ghost{background:none;color:var(--tx);border:1px solid var(--line)}.btn.small{padding:5px 10px;font-size:13px}.btn[disabled]{background:var(--card);color:var(--mut);cursor:default}
+.msg{border-radius:10px;padding:8px 12px;margin:6px 0;font-size:14px;background:#2a2412;border:1px solid #5a4a17;color:var(--warn)}.msg.err{background:#2c1517;border-color:#6a2a30;color:#ff9fa8}
+.big{font-size:30px;font-weight:700}.good{color:var(--ok)}.badc{color:var(--bad)}.mut{color:var(--mut)}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left}th{color:var(--mut);font-weight:500}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.meter{height:8px;border-radius:4px;background:#141311;overflow:hidden;margin:8px 0}.meter i{display:block;height:100%;background:var(--ok)}.meter i.over{background:var(--bad)}
+.stage{font-size:18px;margin:6px 0}.script{max-height:180px;overflow:auto;white-space:pre-wrap;background:#141311;border:1px solid var(--line);border-radius:8px;padding:10px;font-size:14px;color:var(--mut)}
+footer{padding:0 28px 30px;color:var(--mut);font-size:13px}
+</style></head><body>
+<header><h1>Lumio <span>Talklap</span></h1><p>Paste your presentation script, see how long each slide takes at your speaking speed, then rehearse against the clock. Runs offline in this page.</p></header>
+<main>
+<section>
+<div class="card"><label style="margin-top:0">Script (separate slides with a line containing only ---)</label>
+<textarea id="src" spellcheck="false" placeholder="# Intro&#10;Good morning everyone...&#10;---&#10;# Method&#10;We tested..."></textarea>
+<p style="margin:8px 0 0"><button class="btn ghost small" id="demo">Load example</button> <button class="btn ghost small" id="clear">Clear</button></p><div id="perr"></div></div>
+<div class="card"><div class="row"><div><label style="margin-top:0">Words per minute</label><input id="wpm" type="number" min="60" max="300" value="140"></div><div><label style="margin-top:0">Pause per slide (s)</label><input id="pause" type="number" min="0" max="60" value="3"></div><div><label style="margin-top:0">Time limit (min)</label><input id="limit" type="number" min="0.5" max="240" step="0.5" placeholder="e.g. 10"></div></div>
+<p class="mut" style="margin:8px 0 0;font-size:13px">Typical talk speed is often quoted as 120 to 160 words per minute. Time one practice run to find yours.</p></div>
+</section>
+<section>
+<div id="out"></div>
+<div class="card" id="reh"></div>
+</section>
+</main>
+<footer>Runs offline in your browser. Nothing is uploaded. Word counts split on spaces, so scripts in languages written without spaces will be undercounted. MIT licence.</footer>
+<script src="src/talk.js"></script>
+<script>
+var note='',T=Talklap,$=function(i){return document.getElementById(i)},KEY='lumio-talklap-v1',est=null,run_=null,tick=null;
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+var EX='# Opening\nGood morning everyone. Today I will show how a small change to our study schedule saved the team about six hours every week, and why it worked better than we expected.\n---\n# The problem\nBefore the change, every student planned alone. Deadlines clashed, group work was left to the last night, and nobody could see the whole week at once. We measured it over one month and found the same pattern in every group.\n---\n# What we changed\nWe used one shared plan. Each reading and each task got a day, and a short check every Monday. That is all.\n---\n# Results\nAverage late submissions dropped from nine to three per month. Students also reported less stress in a short survey of forty people.\n---\n# Thank you\nThank you. I am happy to take questions.\n';
+function settings(){return{wpm:+$('wpm').value,pause:$('pause').value,limit:$('limit').value?Math.round(+$('limit').value*60):0}}
+function calc(){var sp=T.split($('src').value);$('perr').innerHTML=sp.errors.map(function(e){return'<div class="msg err">'+esc(e)+'</div>'}).join('');
+ if(!sp.slides.length){est=null;$('out').innerHTML='<div class="card">Paste your script on the left, or press <b>Load example</b>.</div>';draw();return}
+ try{est=T.estimate(sp.slides,settings())}catch(e){est=null;$('out').innerHTML='<div class="msg err">'+esc(e.message)+'</div>';draw();return}
+ var h='<div class="card"><div class="mut">Estimated talk time</div><div class="big '+(est.limit?(est.over?'badc':'good'):'')+'">'+T.fmt(est.total)+'</div><div class="mut">'+est.totalWords+' words, '+est.slides.length+' slides at '+est.wpm+' wpm</div>';
+ if(est.limit){var pct=Math.min(100,est.total/est.limit*100);h+='<div class="meter"><i class="'+(est.over?'over':'')+'" style="width:'+pct+'%"></i></div>';
+  h+=est.pausesTooLong?'<div class="msg err">Pauses alone take '+T.fmt(est.pauseTotal)+', which is not shorter than your '+T.fmt(est.limit)+' limit. Lower the pause or raise the limit. Cutting words cannot fix this.</div>':est.over?'<div class="msg err">'+T.fmt(est.over)+' over your '+T.fmt(est.limit)+' limit. Cut about '+est.cutWords+' words.</div>':'<div class="msg" style="color:var(--ok);background:#12261c;border-color:#245a3c">Fits, with '+T.fmt(est.under)+' to spare.</div>'}
+ h+='<table><tr><th>Slide</th><th class="n">Words</th><th class="n">Time</th>'+(est.limit&&!est.pausesTooLong?'<th class="n">Target</th><th class="n">Cut</th>':'')+'</tr>';
+ est.slides.forEach(function(s){h+='<tr><td>'+esc(s.title)+'</td><td class="n">'+s.words+'</td><td class="n">'+T.fmt(s.seconds)+'</td>'+(est.limit&&!est.pausesTooLong?'<td class="n">'+T.fmt(s.target)+'</td><td class="n">'+(s.cut?'-'+s.cut:'')+'</td>':'')+'</tr>'});
+ $('out').innerHTML=h+'</table></div>';
+ try{localStorage.setItem(KEY,JSON.stringify({src:$('src').value,wpm:$('wpm').value,pause:$('pause').value,limit:$('limit').value}))}catch(e){}
+ if(!run_)draw()}
+function draw(){var r=$('reh');
+ if(!est){r.innerHTML='<b>Rehearse</b>'+(note?'<div class="msg">'+esc(note)+'</div>':'')+'<p class="mut">Add a script and valid settings first.</p>';return}
+ if(!run_){r.innerHTML='<b>Rehearse</b>'+(note?'<div class="msg">'+esc(note)+'</div>':'')+'<p class="mut">Press Start, speak the slide, then press Next (or Space). You get a result per slide at the end.</p><button class="btn" id="go">Start</button>';$('go').onclick=start;return}
+ var i=run_.laps.length,sp=run_.slides[i];
+ if(!sp){var rv=T.review(run_.laps,est);if(rv.tooFast){r.innerHTML='<b>Rehearsal result</b><div class="msg">Too fast to judge: you took '+T.fmt(rv.actual)+' for a talk estimated at '+T.fmt(rv.target)+'. Speak each slide out loud, then press Next.</div><button class="btn" id="go">Rehearse again</button>';$('go').onclick=start;return}var h='<b>Rehearsal result</b><p>You took <b>'+T.fmt(rv.actual)+'</b> against a '+(est.limit?'target':'estimate')+' of <b>'+T.fmt(rv.target)+'</b> ('+(rv.diff>=0?'+':'-')+T.fmt(Math.abs(rv.diff))+').</p><table><tr><th>Slide</th><th class="n">You</th><th class="n">Target</th><th class="n">Diff</th></tr>';
+  rv.rows.forEach(function(x){h+='<tr><td>'+esc(x.title)+'</td><td class="n">'+T.fmt(x.actual)+'</td><td class="n">'+T.fmt(x.target)+'</td><td class="n '+(x.diff>0?'badc':'good')+'">'+(x.diff>=0?'+':'-')+T.fmt(Math.abs(x.diff))+'</td></tr>'});
+  r.innerHTML=h+'</table>'+(rv.worst?'<p class="mut">Biggest miss: '+esc(rv.worst.title)+'.</p>':'')+'<button class="btn" id="go">Rehearse again</button>';$('go').onclick=start;return}
+ var tg=est.slides[i].target!==undefined?est.slides[i].target:est.slides[i].seconds;
+ r.innerHTML='<b>Rehearsing</b> <span class="mut">slide '+(i+1)+' of '+run_.slides.length+'</span><div class="stage">'+esc(sp.title)+'</div><div class="big" id="lt">0:00</div><div class="mut">target '+T.fmt(tg)+' &middot; total <span id="tt">0:00</span></div><div class="meter"><i id="lm" style="width:0"></i></div><div class="script">'+esc(sp.text)+'</div><p><button class="btn" id="nx">'+(i===run_.slides.length-1?'Finish':'Next slide')+'</button> <button class="btn ghost" id="st">Stop</button></p>';
+ $('nx').onclick=next;$('st').onclick=stop;upd()}
+function upd(){if(!run_)return;var now=performance.now(),lap=(now-run_.lapStart)/1000,i=run_.laps.length;if(!est.slides[i]||!$('lt'))return;
+ var tg=est.slides[i].target!==undefined?est.slides[i].target:est.slides[i].seconds;$('lt').textContent=T.fmt(lap);$('tt').textContent=T.fmt((now-run_.start)/1000);
+ var m=$('lm');m.style.width=Math.min(100,lap/Math.max(1,tg)*100)+'%';m.className=lap>tg?'over':''}
+function start(){if(!est)return;note='';var sp=T.split($('src').value).slides;var t0=performance.now();run_={slides:sp,laps:[],start:t0,lapStart:t0};clearInterval(tick);tick=setInterval(upd,250);draw()}
+function next(){if(!run_)return;var now=performance.now();run_.laps.push((now-run_.lapStart)/1000);run_.lapStart=now;if(run_.laps.length>=run_.slides.length)clearInterval(tick);draw()}
+function stop(){clearInterval(tick);run_=null;draw()}
+document.addEventListener('keydown',function(e){if(e.code==='Space'&&run_&&run_.laps.length<run_.slides.length&&document.activeElement.tagName!=='TEXTAREA'&&document.activeElement.tagName!=='INPUT'){e.preventDefault();next()}});
+['src','wpm','pause','limit'].forEach(function(i){$(i).addEventListener('input',function(){if(run_){note='Rehearsal stopped because the script or settings changed. Press Start to begin again.';stop()}calc()})});
+$('demo').onclick=function(){stop();$('src').value=EX;if(!$('limit').value)$('limit').value='1';calc()};$('clear').onclick=function(){stop();$('src').value='';calc()};
+var st;try{st=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(st&&st.src){$('src').value=st.src;$('wpm').value=st.wpm||140;$('pause').value=st.pause===undefined?3:st.pause;$('limit').value=st.limit||''}
+calc();
+</script></body></html>
