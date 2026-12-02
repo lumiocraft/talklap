@@ -74,3 +74,7 @@ Orange accent: orange draws attention to time pressure. Green means on time, red
 ## License
 
 MIT, see `LICENSE`.
+
+---
+
+Made by Lumiocraft - https://github.com/lumiocraft
