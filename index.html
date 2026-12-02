@@ -37,7 +37,7 @@ footer{padding:0 28px 30px;color:var(--mut);font-size:13px}
 <footer>Runs offline in your browser. Nothing is uploaded. Word counts split on spaces, so scripts in languages written without spaces will be undercounted. MIT licence.</footer>
 <script src="src/talk.js"></script>
 <script>
-var note='',T=Talklap,$=function(i){return document.getElementById(i)},KEY='lumio-talklap-v1',est=null,run_=null,tick=null;
+var note='',T=Talklap,$=function(i){return document.getElementById(i)},KEY='talklap-v1',OLDKEY='lumio-talklap-v1',est=null,run_=null,tick=null;
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 var EX='# Opening\nGood morning everyone. Today I will show how a small change to our study schedule saved the team about six hours every week, and why it worked better than we expected.\n---\n# The problem\nBefore the change, every student planned alone. Deadlines clashed, group work was left to the last night, and nobody could see the whole week at once. We measured it over one month and found the same pattern in every group.\n---\n# What we changed\nWe used one shared plan. Each reading and each task got a day, and a short check every Monday. That is all.\n---\n# Results\nAverage late submissions dropped from nine to three per month. Students also reported less stress in a short survey of forty people.\n---\n# Thank you\nThank you. I am happy to take questions.\n';
 function settings(){return{wpm:+$('wpm').value,pause:$('pause').value,limit:$('limit').value?Math.round(+$('limit').value*60):0}}
@@ -71,7 +71,7 @@ function stop(){clearInterval(tick);run_=null;draw()}
 document.addEventListener('keydown',function(e){if(e.code==='Space'&&run_&&run_.laps.length<run_.slides.length&&document.activeElement.tagName!=='TEXTAREA'&&document.activeElement.tagName!=='INPUT'){e.preventDefault();next()}});
 ['src','wpm','pause','limit'].forEach(function(i){$(i).addEventListener('input',function(){if(run_){note='Rehearsal stopped because the script or settings changed. Press Start to begin again.';stop()}calc()})});
 $('demo').onclick=function(){stop();$('src').value=EX;if(!$('limit').value)$('limit').value='1';calc()};$('clear').onclick=function(){stop();$('src').value='';calc()};
-var st;try{st=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+var st;try{st=JSON.parse(localStorage.getItem(KEY));if(!st){st=JSON.parse(localStorage.getItem(OLDKEY));if(st){localStorage.setItem(KEY,JSON.stringify(st));localStorage.removeItem(OLDKEY)}}}catch(e){}
 if(st&&st.src){$('src').value=st.src;$('wpm').value=st.wpm||140;$('pause').value=st.pause===undefined?3:st.pause;$('limit').value=st.limit||''}
 calc();
 </script></body></html>
