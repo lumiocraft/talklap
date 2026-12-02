@@ -1,4 +1,4 @@
-/* Lumio Talklap core. Pure functions, no DOM, no network, no clock. Browser and Node. */
+/* Talklap core. Pure functions, no DOM, no network, no clock. Browser and Node. */
 (function (root) {
   'use strict';
 

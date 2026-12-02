@@ -1,10 +1,10 @@
-# Lumio Talklap
+# Talklap
 
 Paste your presentation script and see how long each slide takes at your speaking speed. Set a time limit to see how many words to cut. Then rehearse against the clock and get a per-slide result. One HTML page, no install, nothing uploaded.
 
-![Talklap estimate and a rehearsal result](docs/rehearsal.svg)
+![Talklap estimate with a 1 minute limit](docs/step2.png)
 
-The rehearsal numbers in this screenshot were made with a fake clock (fixed lap times) so the result is repeatable. The estimate table is real output.
+The screenshots below are real captures of the page in headless Chrome using the built-in example script and a 1 minute limit. The rehearsal laps in step 3 and 4 were real 3 second waits, so every slide shows 0:03.
 
 ## Why this exists
 
@@ -17,6 +17,15 @@ A GitHub search finds stage timers and word-count time estimators, but I found n
 3. Set words per minute, the pause per slide and the time limit.
 4. Check the table. Over the limit, it shows how many words to cut and from which slide.
 5. Press **Start** under Rehearse. Speak, then press **Next slide** (or Space) at the end of each slide.
+
+### Step by step
+
+1. Open the page. Empty script, nothing uploaded. ![Step 1: empty page](docs/step1.png)
+2. Press **Load example** (or paste your script) and set a limit. The table shows time, target and words to cut per slide. ![Step 2: estimate with a 1 minute limit](docs/step2.png)
+3. Press **Start**. Speak the slide, then press **Next slide** (or Space). ![Step 3: rehearsing slide 1 of 5](docs/step3.png)
+4. After the last slide you get the result per slide. ![Step 4: rehearsal result](docs/step4.png)
+
+Script format:
 
 ```
 # Opening
@@ -34,6 +43,8 @@ Before the change, every student planned alone...
 - Rehearsal compares your time on each slide with its target, or with the estimate when no limit is set.
 
 ![Script text is shown as plain text, never as HTML](docs/escaped.svg)
+
+The image above is an illustration drawn for this README, not a capture.
 
 ## Tests
 
