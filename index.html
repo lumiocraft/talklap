@@ -48,7 +48,7 @@ function calc(){var sp=T.split($('src').value);$('perr').innerHTML=sp.errors.map
  if(est.limit){var pct=Math.min(100,est.total/est.limit*100);h+='<div class="meter"><i class="'+(est.over?'over':'')+'" style="width:'+pct+'%"></i></div>';
   h+=est.pausesTooLong?'<div class="msg err">Pauses alone take '+T.fmt(est.pauseTotal)+', which is not shorter than your '+T.fmt(est.limit)+' limit. Lower the pause or raise the limit. Cutting words cannot fix this.</div>':est.over?'<div class="msg err">'+T.fmt(est.over)+' over your '+T.fmt(est.limit)+' limit. Cut about '+est.cutWords+' words.</div>':'<div class="msg" style="color:var(--ok);background:#12261c;border-color:#245a3c">Fits, with '+T.fmt(est.under)+' to spare.</div>'}
  h+='<table><tr><th>Slide</th><th class="n">Words</th><th class="n">Time</th>'+(est.limit&&!est.pausesTooLong?'<th class="n">Target</th><th class="n">Cut</th>':'')+'</tr>';
- est.slides.forEach(function(s){h+='<tr><td>'+esc(s.title)+'</td><td class="n">'+s.words+'</td><td class="n">'+T.fmt(s.seconds)+'</td>'+(est.limit&&!est.pausesTooLong?'<td class="n">'+T.fmt(s.target)+'</td><td class="n">'+(s.cut?'-'+s.cut:'')+'</td>':'')+'</tr>'});
+ est.slides.forEach(function(s){h+='<tr><td>'+esc(s.title)+'</td><td class="n">'+s.words+'</td><td class="n">'+T.fmt(s.seconds)+'</td>'+(est.limit&&!est.pausesTooLong?'<td class="n">'+T.fmt(s.target)+'</td><td class="n">'+(s.cut?s.cut:'')+'</td>':'')+'</tr>'});
  $('out').innerHTML=h+'</table></div>';
  try{localStorage.setItem(KEY,JSON.stringify({src:$('src').value,wpm:$('wpm').value,pause:$('pause').value,limit:$('limit').value}))}catch(e){}
  if(!run_)draw()}
