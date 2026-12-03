@@ -4,13 +4,13 @@ Paste your presentation script and see how long each slide takes at your speakin
 
 ![Talklap estimate with a 1 minute limit](docs/step2.png)
 
-The screenshots below are real captures of the page in headless Chrome using the built-in example script and a 1 minute limit. The rehearsal laps in step 3 and 4 were real 3 second waits, so every slide shows 0:03.
+The screenshots below are real captures of the page in headless Chrome using the built-in example script and a 1 minute limit. The rehearsal laps in step 3 and 4 were short scripted waits of about 2 seconds each, so the result is well under the 1 minute limit and every slide shows a few seconds.
 
 ## Start here
 
-1. Download `talklap-1.0.0-offline.zip` from the [latest release](https://github.com/lumiocraft/talklap/releases/latest) and unzip it.
+1. Open https://lumiocraft.github.io/talklap/ in any browser. Nothing to install, no account.
 
-2. Open `index.html` in a browser. No build step and no server.
+2. Or download `talklap-1.0.0-offline.zip` from the [latest release](https://github.com/lumiocraft/talklap/releases/latest), unzip it and open `index.html`. The page runs offline with no build step and no server.
 
 3. Follow the numbered steps on the page; [Use it](#use-it) explains what each one is for.
 
