@@ -8,7 +8,7 @@ The screenshots below are real captures of the page in headless Chrome using the
 
 ## Start here
 
-1. Download `talklap.zip` from the [latest release](https://github.com/lumiocraft/talklap/releases/latest) and unzip it.
+1. Download `talklap-1.0.0-offline.zip` from the [latest release](https://github.com/lumiocraft/talklap/releases/latest) and unzip it.
 
 2. Open `index.html` in a browser. No build step and no server.
 
