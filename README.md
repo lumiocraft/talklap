@@ -6,6 +6,14 @@ Paste your presentation script and see how long each slide takes at your speakin
 
 The screenshots below are real captures of the page in headless Chrome using the built-in example script and a 1 minute limit. The rehearsal laps in step 3 and 4 were real 3 second waits, so every slide shows 0:03.
 
+## Start here
+
+1. Download `talklap.zip` from the [latest release](https://github.com/lumiocraft/talklap/releases/latest) and unzip it.
+
+2. Open `index.html` in a browser. No build step and no server.
+
+3. Follow the numbered steps on the page; [Use it](#use-it) explains what each one is for.
+
 ## Why this exists
 
 A GitHub search finds stage timers and word-count time estimators, but I found none that combines per-slide targets from your own script, a "cut about N words" answer, and a rehearsal that compares each slide with its target. That is the whole difference, and it is a small one.
